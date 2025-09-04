@@ -14,12 +14,12 @@ python3 -m pip install vibetools
 The `vibetools` library provides several exports as follows:
 ```python
 # available external exports (for all users)
-from vibetools import VibeConfig
-from vibetools import VibeInputTypeException
-from vibetools import VibeLlmClientException
-from vibetools import VibeLlmApiException
-from vibetools import VibeResponseParseException
-from vibetools import VibeTimeoutException
+from vibetools.config import VibeConfig
+from vibetools.exceptions import VibeInputTypeException
+from vibetools.exceptions import VibeLlmClientException
+from vibetools.exceptions import VibeLlmApiException
+from vibetools.exceptions import VibeResponseParseException
+from vibetools.exceptions import VibeTimeoutException
 
 # available internal exports (for sub-libraries)
 from vibetools._internal import ConsoleLogger
@@ -40,7 +40,7 @@ The `VibeConfig` class allows you to customize the behavior of the Vibe LLM clie
 
 **Example:**
 ```python
-from vibetools import VibeConfig
+from vibetools.config import VibeConfig
 
 # Create a custom configuration with a 5-second timeout
 custom_config = VibeConfig(timeout=5000)
@@ -107,7 +107,7 @@ Evaluates a prompt using the configured LLM. You can optionally specify a return
 **Example:**
 ```python
 from openai import OpenAI
-from vibetools import VibeConfig
+from vibetools.config import VibeConfig
 from vibetools._internal import ConsoleLogger, VibeLlmClient
 
 # 1. Initialize the components
