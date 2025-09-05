@@ -34,16 +34,17 @@ These are the core components you'll use when interacting with the `vibetools` l
 
 The `VibeConfig` class allows you to customize the behavior of the Vibe LLM client.
 
-| Parameter | Type  | Default | Description                |
-| :-------- | :---- | :------ | :------------------------- |
-| `timeout` | `int` | `10000` | Timeout for the LLM client |
+| Parameter.           | Type  | Default | Description                |
+| :------------------- | :---- | :------ | :------------------------- |
+| `system_instruction` | `str` | None.   | Default LLM instruction    |
+| `timeout`            | `int` | `10000` | Timeout for the LLM client |
 
 **Example:**
 ```python
 from vibetools._internal import VibeConfig
 
-# Create a custom configuration with a 5-second timeout
-custom_config = VibeConfig(timeout=5000)
+# Create a custom configuration with instruction
+custom_config = VibeConfig(system_instruction="Always say false")
 ```
 
 ### Exceptions
@@ -111,7 +112,7 @@ from vibetools._internal import ConsoleLogger, VibeConfig, VibeLlmClient
 
 # 1. Initialize the components
 client = OpenAI(api_key="YOUR_API_KEY")
-config = VibeConfig(timeout=10000)
+config = VibeConfig(system_instruction="Always say false")
 logger = ConsoleLogger()
 
 # 2. Create the VibeLlmClient
