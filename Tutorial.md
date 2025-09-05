@@ -32,12 +32,12 @@ These are the core components you'll use when interacting with the `vibetools` l
 
 ### VibeConfig
 
-The `VibeConfig` class allows you to customize the behavior of the Vibe LLM client.
+The `VibeConfig` class allows you to customize the behavior of the Vibe LLM client. Note that `system_instruction` is a required field and **must be specified** if you're creating a vibeconfig.
 
-| Parameter.           | Type  | Default | Description                |
-| :------------------- | :---- | :------ | :------------------------- |
-| `system_instruction` | `str` | None.   | Default LLM instruction    |
-| `timeout`            | `int` | `10000` | Timeout for the LLM client |
+| Parameter.           | Required | Type  | Default | Description                |
+| :------------------- | :------- | :---- | :------ | :------------------------- |
+| `system_instruction` | true     | `str` | None.   | Default LLM instruction    |
+| `timeout`            | false    | `int` | `10000` | Timeout for the LLM client |
 
 **Example:**
 ```python
