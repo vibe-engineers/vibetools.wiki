@@ -28,7 +28,7 @@ from vibetools._internal import VibeLlmClient
 
 ## External Exports
 
-These are the core components you'll use when interacting with the `vibetools` library (any other sub-libraries).
+These are the core components you'll use when interacting with the `vibetools` library (including other sub-libraries).
 
 ### Exceptions
 
