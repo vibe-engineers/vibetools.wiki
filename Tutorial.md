@@ -28,25 +28,6 @@ from vibetools._internal import VibeLlmClient
 
 ## External Exports
 
-These are the core components you'll use when interacting with the `vibetools` library.
-
-### VibeConfig
-
-The `VibeConfig` class allows you to customize the behavior of the Vibe LLM client. Note that `system_instruction` is a required field and **must be specified** if you're creating a vibeconfig.
-
-| Parameter.           | Required | Type  | Default | Description                |
-| :------------------- | :------- | :---- | :------ | :------------------------- |
-| `system_instruction` | true     | `str` | None.   | Default LLM instruction    |
-| `timeout`            | false    | `int` | `10000` | Timeout for the LLM client |
-
-**Example:**
-```python
-from vibetools._internal import VibeConfig
-
-# Create a custom configuration with instruction
-custom_config = VibeConfig(system_instruction="Always say false")
-```
-
 ### Exceptions
 
 `vibetools` provides a set of custom exceptions to handle various error scenarios gracefully.
@@ -60,6 +41,32 @@ custom_config = VibeConfig(system_instruction="Always say false")
 ## Internal Exports
 
 These components are designed for internal use, primarily for building libraries on top of `vibetools`.
+
+
+These are the core components you'll use when interacting with the `vibetools` library.
+
+### VibeConfig
+
+The `VibeConfig` class allows you to customize the behavior of the Vibe LLM client. Note that `system_instruction` is a required field and **must be specified** if you're creating a vibeconfig.
+
+| Parameter.           | Required | Type  | Default | Description                              |
+| :------------------- | :------- | :---- | :------ | :--------------------------------------- |
+| `system_instruction` | true     | `str` | None.   | Default LLM instruction                  |
+| `timeout`            | false    | `int` | `10000` | Timeout for the LLM client               |
+| `vibe_mode`          | false    | `str` | `CHILL` | One of `CHILL`, `EAGER` or `AGGRESSIVE`  |
+
+**Note:** Toggling `vibe_mode` lets you trade off cost against reliability:
+- CHILL - minimizes cost with a single query.
+- EAGER - balances cost and resilience by retrying once on failure.
+- AGGRESSIVE - maximizes reliability with up to 3 attempts, at higher cost.
+
+**Example:**
+```python
+from vibetools._internal import VibeConfig
+
+# Create a custom configuration with instruction
+custom_config = VibeConfig(system_instruction="Always say false")
+```
 
 ### ConsoleLogger
 
