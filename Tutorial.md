@@ -28,6 +28,8 @@ from vibetools._internal import VibeLlmClient
 
 ## External Exports
 
+These are the core components you'll use when interacting with the `vibetools` library (any other sub-libraries).
+
 ### Exceptions
 
 `vibetools` provides a set of custom exceptions to handle various error scenarios gracefully.
@@ -41,9 +43,6 @@ from vibetools._internal import VibeLlmClient
 ## Internal Exports
 
 These components are designed for internal use, primarily for building libraries on top of `vibetools`.
-
-
-These are the core components you'll use when interacting with the `vibetools` library.
 
 ### VibeConfig
 
